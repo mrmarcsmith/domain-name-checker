@@ -1,0 +1,45 @@
+domain,dns_resolves,http_status,http_ok,whois_status,notes
+talktree.com,True,404,False,,
+talktrail.com,True,403,False,,
+talkpaths.com,True,406,False,,
+talkroute.com,True,403,False,,
+talkmap.com,True,403,False,,
+talkmaze.com,True,200,True,,
+chatpaths.com,True,404,False,,
+chatbranch.com,False,,False,,"http_error:HTTPConnectionPool(host='chatbranch.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x10325aad0>: Failed to resolve 'chatbranch.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+chatmap.com,True,403,False,,
+chatmaze.com,True,404,False,,
+chattrail.com,True,404,False,,
+chatroutes.com,False,,False,,"http_error:HTTPConnectionPool(host='chatroutes.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x10325b570>: Failed to resolve 'chatroutes.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+conversetree.com,False,,False,,"http_error:HTTPConnectionPool(host='conversetree.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x10325b9b0>: Failed to resolve 'conversetree.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+converseroute.com,False,,False,,"http_error:HTTPConnectionPool(host='converseroute.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x10325bf00>: Failed to resolve 'converseroute.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+conversemaps.com,False,,False,,"http_error:HTTPConnectionPool(host='conversemaps.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x10325bf00>: Failed to resolve 'conversemaps.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+conversetrails.com,False,,False,,"http_error:HTTPConnectionPool(host='conversetrails.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x10325b790>: Failed to resolve 'conversetrails.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+dialogtree.com,True,405,False,,
+dialogtrail.com,True,200,True,,
+dialogpaths.com,False,,False,,"http_error:HTTPConnectionPool(host='dialogpaths.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x10325b240>: Failed to resolve 'dialogpaths.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+dialogmap.com,True,403,False,,
+convoflow.com,True,403,False,,
+convomap.com,True,406,False,,
+convopaths.com,False,,False,,"http_error:HTTPConnectionPool(host='convopaths.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x10325ae00>: Failed to resolve 'convopaths.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+convochart.com,False,,False,,"http_error:HTTPConnectionPool(host='convochart.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x10325abe0>: Failed to resolve 'convochart.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+convocards.com,True,405,False,,
+speechmap.com,True,404,False,,
+speechpaths.com,True,200,True,,
+speakpaths.com,False,,False,,"http_error:HTTPConnectionPool(host='speakpaths.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x103380050>: Failed to resolve 'speakpaths.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+speakmap.com,True,200,True,,
+speakbranch.com,False,,False,,"http_error:HTTPConnectionPool(host='speakbranch.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x103259e10>: Failed to resolve 'speakbranch.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+pathofchat.com,False,,False,,"http_error:HTTPConnectionPool(host='pathofchat.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x10325b130>: Failed to resolve 'pathofchat.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+branchofchat.com,False,,False,,"http_error:HTTPConnectionPool(host='branchofchat.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x10325b020>: Failed to resolve 'branchofchat.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+branchchat.com,True,405,False,,
+branchtalk.com,True,200,True,,
+branchdialog.com,False,,False,,"http_error:HTTPConnectionPool(host='branchdialog.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x10325b680>: Failed to resolve 'branchdialog.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+flowofchat.com,False,,False,,"http_error:HTTPConnectionPool(host='flowofchat.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x10325bac0>: Failed to resolve 'flowofchat.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+flowofspeech.com,False,,False,,"http_error:HTTPConnectionPool(host='flowofspeech.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x10325bdf0>: Failed to resolve 'flowofspeech.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+flowdialog.com,False,,False,,"http_error:HTTPConnectionPool(host='flowdialog.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x103380af0>: Failed to resolve 'flowdialog.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+flowtalks.com,True,404,False,,
+flowroutes.com,False,,False,,"http_error:HTTPConnectionPool(host='flowroutes.com', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(""<urllib3.connection.HTTPConnection object at 0x10325bf00>: Failed to resolve 'flowroutes.com' ([Errno 8] nodename nor servname provided, or not known)""))"
+promptpaths.com,True,403,False,,
+promptmap.com,True,405,False,,
+promptflow.io,True,200,True,,
+querytree.com,True,200,True,,

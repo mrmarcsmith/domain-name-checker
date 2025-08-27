@@ -99,41 +99,70 @@ def main():
     ap.add_argument("--input", required=True, help="Path to candidate_domains.txt or .csv")
     ap.add_argument("--output", required=True, help="Path to output results CSV")
     ap.add_argument("--skip-whois", action="store_true", help="Skip WHOIS to avoid rate limits")
+    ap.add_argument("--append-candidates", help="Path to append likely-available domains as they are found")
     args = ap.parse_args()
 
     domains = read_domains(args.input)
-    out_rows = []
-    for d in domains:
-        notes = []
-        dns_ok, dns_note = check_dns(d)
-        if dns_note: notes.append(dns_note)
-
-        http_tuple, http_note = check_http(d)
-        if http_note: notes.append(http_note)
-        http_status, http_ok = http_tuple if http_tuple is not None else (None, None)
-
-        whois_status = None
-        if not args.skip_whois:
-            whois_status, whois_note = check_whois(d)
-            if whois_note: notes.append(whois_note)
-
-        out_rows.append({
-            "domain": d,
-            "dns_resolves": dns_ok,
-            "http_status": http_status,
-            "http_ok": http_ok,
-            "whois_status": whois_status,
-            "notes": "; ".join(notes) if notes else ""
-        })
-
-    # Write CSV (with only stdlib)
+    # Stream results to CSV and console as we go
     fieldnames = ["domain","dns_resolves","http_status","http_ok","whois_status","notes"]
+    total = len(domains)
+    written = 0
     with open(args.output, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
-        writer.writerows(out_rows)
+        f.flush()
+        for idx, d in enumerate(domains, start=1):
+            notes = []
+            dns_ok, dns_note = check_dns(d)
+            if dns_note: notes.append(dns_note)
 
-    print(f"Wrote {len(out_rows)} results to {args.output}")
+            http_tuple, http_note = check_http(d)
+            if http_note: notes.append(http_note)
+            http_status, http_ok = http_tuple if http_tuple is not None else (None, None)
+
+            whois_status = None
+            if not args.skip_whois:
+                whois_status, whois_note = check_whois(d)
+                if whois_note: notes.append(whois_note)
+
+            row = {
+                "domain": d,
+                "dns_resolves": dns_ok,
+                "http_status": http_status,
+                "http_ok": http_ok,
+                "whois_status": whois_status,
+                "notes": "; ".join(notes) if notes else ""
+            }
+            writer.writerow(row)
+            f.flush()
+            try:
+                os.fsync(f.fileno())
+            except Exception:
+                pass
+            written += 1
+
+            # If requested, append strictly likely-available candidates incrementally
+            try:
+                if args.append_candidates:
+                    # Strict rule: require NO DNS and NO HTTP response (i.e., HTTP status is None)
+                    candidate = (dns_ok is False) and (http_status is None)
+                    if candidate:
+                        with open(args.append_candidates, "a", encoding="utf-8") as af:
+                            af.write(d + "\n")
+                            af.flush()
+                            try:
+                                os.fsync(af.fileno())
+                            except Exception:
+                                pass
+            except Exception as e:
+                # Non-fatal; record in notes for visibility on console
+                pass
+
+            # Console progress output for immediate feedback
+            print(f"{idx}/{total} {d} dns={dns_ok} http_status={http_status} http_ok={http_ok} whois={whois_status} notes={row['notes']}")
+            sys.stdout.flush()
+
+    print(f"Wrote {written} results to {args.output}")
 
 if __name__ == "__main__":
     main()
